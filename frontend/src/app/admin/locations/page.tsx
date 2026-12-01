@@ -25,8 +25,18 @@ export default function ManageLocationsPage() {
       setCountries(countryRes.data.data || []);
       setCities(cityRes.data.data || []);
     } catch (error: any) {
-      toast.error(error.response?.data?.message || "Could not load locations");
-    }
+  console.error("ADD COUNTRY ERROR:", error);
+
+  const message =
+    error.response?.data?.message ||
+    error.message ||
+    "Unknown error";
+
+  toast.error(
+    `Country Error: ${message} (Status: ${error.response?.status || "No Response"})`,
+    { duration: 10000 }
+  );
+}
   };
 
   useEffect(() => {
