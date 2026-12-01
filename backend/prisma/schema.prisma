@@ -243,6 +243,7 @@ model Booking {
   review          Review?
   receipts        Receipt[]
   chatMessages    ChatMessage[]
+  notifications   Notification[]
 
   @@map("bookings")
 }
